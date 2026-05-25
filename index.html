@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嘘をついている人当てクイズ</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+ crossorigin="anonymous"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#111827,#312e81);
+  color:#fff;
+}
+header{
+  text-align:center;
+  padding:30px 16px;
+  background:linear-gradient(135deg,#7c2d12,#be123c);
+}
+header h1{margin:0;font-size:30px}
+header p{color:#ffe4e6}
+.container{max-width:1100px;margin:auto;padding:20px}
+.ad-box{
+  margin:20px auto;
+  padding:10px;
+  min-height:90px;
+  background:#111827;
+  border:1px dashed #64748b;
+  border-radius:16px;
+}
+.status{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.badge{
+  background:#020617;
+  border:1px solid #475569;
+  border-radius:999px;
+  padding:10px 14px;
+}
+.card{
+  background:#020617;
+  border:1px solid #334155;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.scene{
+  background:#f8fafc;
+  color:#111827;
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:18px;
+}
+.scene h2{margin-top:0}
+.people{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.person{
+  background:#1e293b;
+  border:1px solid #475569;
+  color:white;
+  border-radius:18px;
+  padding:18px;
+  cursor:pointer;
+  transition:.2s;
+}
+.person:hover{transform:translateY(-3px);background:#334155}
+.person.correct{background:#16a34a}
+.person.wrong{background:#dc2626}
+.face{
+  font-size:46px;
+  text-align:center;
+}
+.name{
+  font-size:20px;
+  font-weight:900;
+  text-align:center;
+  margin:8px 0;
+}
+.line{
+  background:#0f172a;
+  border-radius:14px;
+  padding:14px;
+  line-height:1.7;
+}
+.hint{
+  color:#cbd5e1;
+  margin-top:12px;
+  line-height:1.7;
+}
+.explain{
+  margin-top:18px;
+  line-height:1.8;
+  color:#e5e7eb;
+}
+.next,.restart{
+  width:100%;
+  margin-top:18px;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  background:#f59e0b;
+  color:#111827;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+}
+.result{text-align:center}
+.result h2{font-size:34px}
+@media(max-width:800px){
+  .people{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>嘘をついている人当てクイズ</h1>
+  <p>3人の証言を見比べて、矛盾している人を当てよう</p>
+</header>
+
+<div class="container">
+
+  <div class="ad-box">
+    <!-- UIゲーム -->
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-8398161859137802"
+      data-ad-slot="6325875393"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+
+  <div class="status">
+    <div class="badge" id="count">問題 1 / 15</div>
+    <div class="badge" id="score">スコア 0</div>
+  </div>
+
+  <div id="app"></div>
+
+  <div class="ad-box">
+    <!-- UIゲーム -->
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-8398161859137802"
+      data-ad-slot="6325875393"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+
+</div>
+
+<script>
+const questions = [
+  {
+    scene:"教室の窓ガラスが割れていました。3人が直前に教室の近くにいました。",
+    people:[
+      {name:"Aさん",face:"😐",line:"私は昼休みに図書室にいました。教室には行っていません。"},
+      {name:"Bさん",face:"😅",line:"Aさんは昼休みに教室の前を歩いていました。私はそれを見ました。"},
+      {name:"Cさん",face:"🙂",line:"私は体育館にいました。チャイムが鳴った後に戻りました。"}
+    ],
+    liar:1,
+    explain:"Bさんは『見た』と言っていますが、自分がどこにいたかを説明していません。さらに証言がAさんだけを狙っていて不自然です。"
+  },
+  {
+    scene:"冷蔵庫のプリンがなくなりました。食べた人は1人です。",
+    people:[
+      {name:"兄",face:"😎",line:"僕は甘いものが苦手だから食べてないよ。"},
+      {name:"妹",face:"😇",line:"私はプリンがあること自体知らなかった。"},
+      {name:"父",face:"😬",line:"プリンはたしか左上の棚にあったよね。でも食べてない。"}
+    ],
+    liar:2,
+    explain:"父は『食べてない』と言いながら、プリンの詳しい位置を知っています。知っている理由が不自然です。"
+  },
+  {
+    scene:"会議室の資料がなくなりました。最後に入った3人の証言です。",
+    people:[
+      {name:"佐藤",face:"🙂",line:"私は資料には触らず、ホワイトボードだけ見ました。"},
+      {name:"田中",face:"😐",line:"机の上には資料が3部ありました。私はすぐ出ました。"},
+      {name:"鈴木",face:"😓",line:"私は会議室に入っていません。資料が青いファイルだったことも知りません。"}
+    ],
+    liar:2,
+    explain:"鈴木は入っていないと言いながら、資料が青いファイルだったことを知っています。これは矛盾です。"
+  },
+  {
+    scene:"財布が落とし物箱から消えました。",
+    people:[
+      {name:"Aさん",face:"😟",line:"私は落とし物箱の場所を知りません。"},
+      {name:"Bさん",face:"😏",line:"中身は見てないけど、黒い財布だったよ。"},
+      {name:"Cさん",face:"🙂",line:"私は職員室に財布を届けるところを見ました。"}
+    ],
+    liar:1,
+    explain:"Bさんは中身は見ていないと言っていますが、財布の色を知っています。触れた可能性があります。"
+  },
+  {
+    scene:"会社の共有PCで設定が勝手に変更されました。",
+    people:[
+      {name:"山田",face:"😐",line:"私は今日はPCを使っていません。"},
+      {name:"加藤",face:"🙂",line:"山田さんは朝にメール確認だけしていました。"},
+      {name:"森",face:"😅",line:"設定画面は開いたけど、保存ボタンは押していません。"}
+    ],
+    liar:0,
+    explain:"山田はPCを使っていないと言いましたが、加藤の証言では朝に使っています。"
+  },
+  {
+    scene:"店のレジ金が合いません。3人の店員が証言しました。",
+    people:[
+      {name:"店員A",face:"🙂",line:"私はレジを閉めた後、金額を確認しました。"},
+      {name:"店員B",face:"😬",line:"私はレジには触っていません。でも不足は500円でしたよね。"},
+      {name:"店員C",face:"😐",line:"私は品出しをしていました。"}
+    ],
+    liar:1,
+    explain:"店員Bはレジに触っていないのに、不足額を具体的に知っています。"
+  },
+  {
+    scene:"スマホの充電器がなくなりました。",
+    people:[
+      {name:"友人A",face:"😄",line:"私は自分の充電器を持ってきていたよ。"},
+      {name:"友人B",face:"😅",line:"白い充電器なら見てないよ。"},
+      {name:"友人C",face:"🙂",line:"机の上にあったのは見たけど、触ってない。"}
+    ],
+    liar:1,
+    explain:"充電器の色を伝えていないのに、Bさんは『白い充電器』と言っています。"
+  },
+  {
+    scene:"図書館の本が破れていました。",
+    people:[
+      {name:"学生A",face:"🙂",line:"私はその本を借りていません。"},
+      {name:"学生B",face:"😐",line:"Aさんは昨日その本を読んでいました。"},
+      {name:"学生C",face:"😨",line:"私は破れたページの写真なんて撮ってません。"}
+    ],
+    liar:2,
+    explain:"Cさんは誰も『写真』の話をしていないのに、自分から否定しています。不自然な先回りです。"
+  },
+  {
+    scene:"お菓子の袋が勝手に開けられていました。",
+    people:[
+      {name:"太郎",face:"😅",line:"僕は袋を開けてない。中身も見てない。"},
+      {name:"花子",face:"🙂",line:"私はキッチンに行っていません。"},
+      {name:"健",face:"😋",line:"チョコ味だったけど、僕は食べてないよ。"}
+    ],
+    liar:2,
+    explain:"健は食べていないと言いながら、味を知っています。"
+  },
+  {
+    scene:"ロッカーの鍵がなくなりました。",
+    people:[
+      {name:"Aさん",face:"🙂",line:"私はロッカーには近づいていません。"},
+      {name:"Bさん",face:"😐",line:"鍵は机の右端に置いてありました。"},
+      {name:"Cさん",face:"😓",line:"私はその鍵が赤いキーホルダー付きだったことも知らないです。"}
+    ],
+    liar:2,
+    explain:"Cさんは知らないと言いながら、赤いキーホルダー付きだと知っています。"
+  },
+  {
+    scene:"共有ノートの1ページが破られていました。",
+    people:[
+      {name:"高橋",face:"🙂",line:"私はノートを開いただけで、ページは破っていません。"},
+      {name:"中村",face:"😬",line:"私はノートに触っていません。破れたのは最後のページですよね。"},
+      {name:"小林",face:"😐",line:"高橋さんがノートを読んでいるのを見ました。"}
+    ],
+    liar:1,
+    explain:"中村は触っていないと言いながら、破れた場所を知っています。"
+  },
+  {
+    scene:"自転車のタイヤの空気が抜けていました。",
+    people:[
+      {name:"Aさん",face:"😐",line:"私は自転車置き場には行っていません。"},
+      {name:"Bさん",face:"🙂",line:"Aさんは朝、自転車置き場の前を通っていました。"},
+      {name:"Cさん",face:"😅",line:"空気入れには触ったけど、タイヤには触っていません。"}
+    ],
+    liar:0,
+    explain:"Aさんは自転車置き場に行っていないと言っていますが、Bさんの証言と矛盾しています。"
+  },
+  {
+    scene:"クラスの掲示物がはがされていました。",
+    people:[
+      {name:"生徒A",face:"🙂",line:"私は掲示板の前を通っただけです。"},
+      {name:"生徒B",face:"😬",line:"私は触ってない。画びょうが2つ落ちてたのも知らない。"},
+      {name:"生徒C",face:"😐",line:"Aさんが掲示板の近くにいたのは見ました。"}
+    ],
+    liar:1,
+    explain:"Bさんは知らないと言いながら、画びょうが2つ落ちていたことを知っています。"
+  },
+  {
+    scene:"コピー機に紙詰まりが起きていました。",
+    people:[
+      {name:"社員A",face:"🙂",line:"私はコピー機を使っていません。"},
+      {name:"社員B",face:"😅",line:"Aさんは朝、1枚だけコピーしていました。"},
+      {name:"社員C",face:"😐",line:"私は印刷物を取りに行っただけです。"}
+    ],
+    liar:0,
+    explain:"社員Aは使っていないと言いましたが、社員Bの証言と矛盾しています。"
+  },
+  {
+    scene:"ゲームのセーブデータが消えていました。",
+    people:[
+      {name:"兄",face:"😐",line:"僕はそのゲームを起動してない。"},
+      {name:"弟",face:"😬",line:"僕はタイトル画面しか見てない。セーブ削除画面なんて見てない。"},
+      {name:"妹",face:"🙂",line:"私はゲーム機に触っていません。"}
+    ],
+    liar:1,
+    explain:"弟は誰も言っていない『セーブ削除画面』に自分から触れています。不自然な先回りです。"
+  }
+];
+
+let index = 0;
+let score = 0;
+let answered = false;
+
+function render(){
+  answered = false;
+  const q = questions[index];
+
+  document.getElementById("count").textContent = `問題 ${index + 1} / ${questions.length}`;
+  document.getElementById("score").textContent = `スコア ${score}`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="card">
+      <div class="scene">
+        <h2>事件</h2>
+        <p>${q.scene}</p>
+      </div>
+
+      <p class="hint">嘘をついている可能性が一番高い人を選んでください。</p>
+
+      <div class="people">
+        ${q.people.map((p,i)=>`
+          <div class="person" onclick="answer(${i}, this)">
+            <div class="face">${p.face}</div>
+            <div class="name">${p.name}</div>
+            <div class="line">「${p.line}」</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div id="explain" class="explain"></div>
+    </div>
+  `;
+}
+
+function answer(selected, el){
+  if(answered) return;
+  answered = true;
+
+  const q = questions[index];
+  const cards = document.querySelectorAll(".person");
+
+  cards.forEach((card,i)=>{
+    if(i === q.liar) card.classList.add("correct");
+    if(i === selected && selected !== q.liar) card.classList.add("wrong");
+  });
+
+  if(selected === q.liar){
+    score++;
+  }
+
+  document.getElementById("score").textContent = `スコア ${score}`;
+
+  document.getElementById("explain").innerHTML = `
+    <strong>${selected === q.liar ? "正解！" : "不正解…"}</strong><br>
+    嘘をついている可能性が高いのは「${q.people[q.liar].name}」です。<br>
+    ${q.explain}
+    <button class="next" onclick="next()">次の問題へ</button>
+  `;
+
+  setTimeout(()=>{
+    next();
+  },2300);
+}
+
+function next(){
+  index++;
+  if(index >= questions.length){
+    finish();
+  }else{
+    render();
+  }
+}
+
+function finish(){
+  let comment = "";
+  if(score >= 13){
+    comment = "かなり鋭い観察力です。証言の矛盾を見抜く力があります！";
+  }else if(score >= 9){
+    comment = "良い感じです。細かい違和感にも気づけています。";
+  }else if(score >= 5){
+    comment = "普通レベルです。発言の中の『余計な情報』に注目してみましょう。";
+  }else{
+    comment = "まだ伸びしろありです。矛盾・先回り発言・知っているはずのない情報を探しましょう。";
+  }
+
+  document.getElementById("app").innerHTML = `
+    <div class="card result">
+      <h2>結果発表</h2>
+      <p style="font-size:30px;font-weight:900">${score} / ${questions.length}</p>
+      <p>${comment}</p>
+      <button class="restart" onclick="restart()">もう一度遊ぶ</button>
+    </div>
+  `;
+}
+
+function restart(){
+  index = 0;
+  score = 0;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
